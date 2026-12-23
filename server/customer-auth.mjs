@@ -333,11 +333,9 @@ export function createCustomerApi({
   return app;
 }
 
-export function createAdminBookingApi({
-  root = process.cwd(), databasePath, isAdmin = () => false, deliverEmail = createEmailSender(), database
-} = {}) {
+export function createAdminBookingApi({ root = process.cwd(), databasePath, isAdmin = () => false, deliverEmail = createEmailSender() } = {}) {
   const router = express.Router();
-  const db = database ?? getTournamentDatabase(root, databasePath);
+  const db = getTournamentDatabase(root, databasePath);
   const adminOnly = handler => (req, res, next) => {
     if (!isAdmin(req)) return sendError(res, 401, 'Silakan login admin terlebih dahulu.');
     return handler(req, res, next);
