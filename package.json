@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "admin:setup": "node scripts/admin-setup.mjs",
-    "test:auth": "node --test server/admin-auth.test.mjs server/admin-serving.test.mjs server/manual-booking.test.mjs server/tournaments.test.mjs",
+    "start": "node server/start.mjs",
+    "test:auth": "node --test server/admin-auth.test.mjs server/admin-serving.test.mjs server/manual-booking.test.mjs server/tournaments.test.mjs server/venue.test.mjs",
     "test:vitest": "vitest run",
     "dev": "node ./node_modules/vite/bin/vite.js --port=3000 --strictPort --host=0.0.0.0",
     "build": "node ./node_modules/vite/bin/vite.js build",
@@ -33,6 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.4.21",
+    "cypress": "^16.5.1",
     "esbuild": "^0.28.0",
     "jsdom": "^29.1.1",
     "tailwindcss": "^4.3.3",
